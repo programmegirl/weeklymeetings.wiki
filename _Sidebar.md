@@ -6,4 +6,4 @@
 
 
 # Programing Learning
-1. [Java base learning](https://github.com/programegirl/weeklymeetings.wiki.git)
+1. [Java base learning](https://github.com/programegirl/weeklymeetings/wiki/Java-learning)
