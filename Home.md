@@ -6,6 +6,6 @@ Welcome to the weeklymeetings wiki!
 1.[docker](https://github.com/programegirl/weeklymeetings/wiki/Docker)
 
 
-# Programing Learning
+# Programing Language Learning
 1.[Java base learning](https://github.com/programegirl/weeklymeetings/wiki/Java-learning)
  
