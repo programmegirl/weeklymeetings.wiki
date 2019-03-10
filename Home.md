@@ -1,6 +1,11 @@
 Welcome to the weeklymeetings wiki!
-# menu
-* [machine learning]word2vec
-* [devops] docker
-* [program language] Java
+# Machine Learning
+1.[word2vec](https://github.com/programegirl/weeklymeetings/wiki/Word2vec)
+
+# Devops
+1.[docker](https://github.com/programegirl/weeklymeetings/wiki/Docker)
+
+
+# Programing Learning
+1.[Java base learning](https://github.com/programegirl/weeklymeetings/wiki/Java-learning)
  
