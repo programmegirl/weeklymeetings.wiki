@@ -17,3 +17,23 @@ There are three kinds of Docker Engine releases:
 
 3. Old original Docker Engine (version 1.13.1 and lower)  
         https://docs.docker.com/release-notes/docker-engine/
+
+
+# Docker Engine
+https://docs.docker.com/engine/docker-overview/  
+Docker Engine is a client-server application with these major components:
+	• A server which is a type of long-running program called a daemon process (the dockerd command).
+	• A command line interface (CLI) client (the docker command).
+	• A REST API which specifies interfaces that programs can use to talk to the daemon and instruct it what to do. (Used for communication between client and server)
+
+The CLI uses the Docker REST API to control or interact with the Docker daemon through scripting or direct CLI commands. Many other Docker applications use the underlying API and CLI.
+
+The daemon creates and manages Docker objects, such as images, containers, networks, and volumes.
+
+![Docker Architecture](https://docs.docker.com/engine/images/engine-components-flow.png)
+
+
+#  Docker Architecture
+Docker uses a client-server architecture. The Docker client talks to the Docker daemon, which does the heavy lifting of building, running, and distributing your Docker containers. The Docker client and daemon can run on the same system, or you can connect a Docker client to a remote Docker daemon. The Docker client and daemon communicate using a REST API, over UNIX sockets or a network interface.
+
+![Docker Architecture](https://docs.docker.com/engine/images/architecture.svg)
