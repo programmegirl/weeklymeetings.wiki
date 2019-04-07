@@ -5,3 +5,12 @@ Docker在技术上并没有新的亮点，用的都是现成的技术：
 
 Docker的部署往往都是跟micro service结合起来的。Docker鼓励一个container里只运行一个process (one process per container)，所以这种Docker/uS的架构比较倡导程序的decouple，即程序设计时就尽量小，能拆分就拆分。一个程序里尽量不起多进程。
 
+
+##Docker Engine Releases
+There are three kinds of Docker Engine releases:
+	1. Docker Engine Community Edition (CE) (What EMC is using)
+	https://docs.docker.com/engine/release-notes/
+	2. Docker Engine Enterprise Edition (Docker EE): Docker EE is a superset of all the features in Docker CE. It incorporates defect fixes that you can use in environments where new features cannot be adopted as quickly for consistency and compatibility reasons;
+	https://docs.docker.com/engine/release-notes/
+	3. Old original Docker Engine (version 1.13.1 and lower)
+https://docs.docker.com/release-notes/docker-engine/
