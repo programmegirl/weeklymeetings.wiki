@@ -56,13 +56,20 @@ When Producer send one message to topic，Producer must identify target topic. P
 
 
 # Topic & Partition
-kafka的topic，在每个机器上，是用文件存储的。而这些文件呢，会分目录。partition就是文件的目录。比如一个topic叫abc，分了10个partition，则在机器的目录上，就是：   
-abc_0     
-abc_1     
-abc_2     
-abc_3     
-…     
-abc_9    
+kafka的topic，在每个机器上，是用文件存储的。而这些文件呢，会分目录。partition就是文件的目录。比如一个topic叫abc，分了10个partition，则在机器的目录上，就是： 
+  
+abc_0  
+
+abc_1 
+
+abc_2
+
+abc_3
+ 
+…
+
+abc_9
+ 
 然后每个目录里面，存放了一堆消息文件，消息是顺序append log方式存储的。  
 每个topic的partition的所有消息，都不是只存1份，而是在多个broker上冗余存储，从而提高系统的可靠性。这多台机器就叫一个replica集合。(对于目前的Binary Check service，可先不考虑partition冗余的问题，就认为topic只有一个partition0就可以了)
 
