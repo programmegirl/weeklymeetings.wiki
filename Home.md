@@ -4,6 +4,7 @@ Welcome to the weeklymeetings wiki!
 
 # Devops
 1.[docker](https://github.com/programegirl/weeklymeetings/wiki/Docker)
+2.[kafka](https://github.com/programmegirl/weeklymeetings/wiki/kafka)
 
 
 # Programing Language Learning
