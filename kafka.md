@@ -53,3 +53,46 @@ How are the messages from Producer allocated to partitions?
 One topic has multiple partitions.   
 When Producer send one message to topic，Producer must identify target topic. Partition is optional. If Producer identifies partition, Topic sender(分区器) will send message to target partition. If Producer doesn't identify partion, topic sender will allocate one partition for this message using its one algorithms.  
 要说明的是，每个消息在topic里只会存在于一个partition中，也就是说不同partition里的消息都是不一样的。
+
+
+# Topic & Partition
+kafka的topic，在每个机器上，是用文件存储的。而这些文件呢，会分目录。partition就是文件的目录。比如一个topic叫abc，分了10个partition，则在机器的目录上，就是：   
+abc_0     
+abc_1     
+abc_2     
+abc_3     
+…     
+abc_9    
+然后每个目录里面，存放了一堆消息文件，消息是顺序append log方式存储的。  
+每个topic的partition的所有消息，都不是只存1份，而是在多个broker上冗余存储，从而提高系统的可靠性。这多台机器就叫一个replica集合。(对于目前的Binary Check service，可先不考虑partition冗余的问题，就认为topic只有一个partition0就可以了)
+
+
+# Partition & Offsets & Consumer Position
+offsets就相当于数据库中的ID，是一个唯一标识符，代表着一条消息在一个主题(topic)的某个分区(partition)中的位置。也就是说，在一个partition里，partition是根据message分配offset的，有多少条message，就有多少个offsets。  
+
+Consumer Position就是某个订阅该topic partition的consumer在它所使用的那个topic partition中的位置，也就是它目前处理消息的位置。如果consumer不小心挂掉了，再重启还是会从当前的Consumer Position来读取数据，这就是Consumer Position的作用。  
+
+因为订阅同一个topic partition的consumer会有多个（它们当然属于不同的group），所以consumer position是per group的，一个topic partition里会保存多个属于不同group的consumer position，它们对应着不同的offsets值。只有当partition收到来自group的consumer的commit消息，这个group的consumer position才会更新。  
+
+(KafkaConsumer里的seek()和seek_to_end()只是reset了consumer自己内部的consume message的start position，并没有更新远端partition里的consumer position。如果要更新远端partition里的consumer position，只有通过KafkaConsumer.commit()方法，consumer只要在partition里成功commit一次，就能更新group在partition里的consumer position了)  
+(KafkaConsumer.commit()方法里面其实也是调用了poll()方法)  
+
+关于offsets设置，更多参考：  
+https://blog.csdn.net/xianzhen376/article/details/51167742
+
+
+# Partition & Group & Consumer
+一个Group包含多个consumer，可以认为Group是consumer的集合，但一个consumer同一时间只能属于一个Group；  
+一个Group可以同时连结同一个topic里的不同的Partition，但是对于同一个Partition，一个Group里同时只能有一个consumer订阅。
+
+每个Consumer 都会划归到一个逻辑的Consumer Group中，message的订阅者是Consumer Group。所以一条message可以被多个Consumer Group订阅，也就好像是这条message被广播到每个Consumer Group一样。而每个Consumer Group中，类似于一个Queue（JMS中的Queue）的概念差不多，即一条消息只会被Consumer Group中的一个Consumer消费。
+
+其实上面所说的订阅关系还不够明确，其实topic中的partition被分配到某个consumer上，也就是某个consumer订阅了某个partition，即，partition的订阅者是consumer。所以在同一时间点上，订阅到同一个partition的consumer必然属于不同的Consumer Group。
+
+
+# Consumer and Consumer Group
+Consumer Group与Consumer的关系是动态维护的：
+当一个Consumer 进程挂掉 或者是卡住时，该consumer所订阅的partition会被重新分配到该group内的其它的consumer上。当一个consumer加入到一个consumer group中时，同样会从其它的consumer中分配出一个或者多个partition 到这个新加入的consumer。  
+当启动一个Consumer时，会指定它要加入的group，使用的是配置项：group.id。  
+为了维持Consumer 与 Consumer Group的关系，需要Consumer周期性的发送heartbeat到coordinator（协调者，在早期版本，以zookeeper作为协调者。后期版本则以某个broker作为协调者）。当Consumer由于某种原因不能发Heartbeat到coordinator时，并且时间超过session.timeout.ms时，就会认为该consumer已退出，它所订阅的partition会分配到同一group 内的其它的consumer上。而这个过程，被称为rebalance。  
+那么现在有这样一个问题：如果一个consumer 进程一直在周期性的发送heartbeat，但是它就是不消费消息，这种状态称为livelock状态。那么在这种状态下，它所订阅的partition消息是否就一直不能被消费呢？  
