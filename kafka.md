@@ -56,8 +56,8 @@ When Producer send one message to topic，Producer must identify target topic. P
 
 
 # Topic & Partition
-kafka的topic，在每个机器上，是用文件存储的。而这些文件呢，会分目录。partition就是文件的目录。比如一个topic叫abc，分了10个partition，则在机器的目录上，就是： 
-  
+kafka的topic，在每个机器上，是用文件存储的。而这些文件呢，会分目录。partition就是文件的目录。比如一个topic叫abc，分了10个partition，则在机器的目录上，就是:
+
 abc_0  
 
 abc_1 
@@ -65,7 +65,7 @@ abc_1
 abc_2
 
 abc_3
- 
+
 …
 
 abc_9
